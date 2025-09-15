@@ -1,0 +1,134 @@
+﻿@model P1504_MVCBiblio3_PROG21.Models.RequisicoesPorDataViewModel
+
+@{
+    ViewData["Title"] = "Requisições por Data";
+}
+
+<h2>Requisições por Data</h2>
+
+<form asp-controller="Requisicao"
+      asp-action="RequisicoesPorData" method="post">
+    <div class="form-group">
+        <label asp-for="Filtro.DataInicio"></label>
+        <input asp-for="Filtro.DataInicio"
+               class="form-control"
+               type="date" />
+        <span asp-validation-for="Filtro.DataInicio"
+              class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Filtro.DataFim"></label>
+        <input asp-for="Filtro.DataFim"
+               class="form-control" type="date" />
+        <!-- Aqui o aviso será mostrado -->
+        <span asp-validation-for="Filtro.DataFim"
+              class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label>Tipo de Consulta</label> &nbsp;&nbsp;&nbsp;
+        <select asp-for="Filtro.TipoConsulta" class="form-control">
+            <option value="livros">Livros</option>
+            <option value="leitores">Leitores</option>
+            <option value="requisicoes">Requisições</option>
+        </select>
+    </div> &nbsp;&nbsp;&nbsp;
+    <button type="submit" class="btn btn-primary">Pesquisar por Datas</button>
+</form>
+
+@if (Model.LivrosL != null && Model.LivrosL.Any())
+{
+    <h3>Livros</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Nº Levantamentos</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var livro in Model.LivrosL)
+            {
+                <tr>
+                    <td>@livro.Titulo</td>
+                    <td>@livro.Autor</td>
+                    <td>@livro.NumLevantamentos</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong>@Model.LivrosL.Count()</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+}
+
+@if (Model.LeitoresL != null && Model.LeitoresL.Any())
+{
+    <h3>Leitores</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Nº Levantamentos</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var leitor in Model.LeitoresL)
+            {
+                <tr>
+                    <td>@leitor.Nome</td>
+                    <td>@leitor.Email</td>
+                    <td>@leitor.NumLevantamentos</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong>@Model.LeitoresL.Count()</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+}
+
+@if (Model.RequisicoesL != null && Model.RequisicoesL.Any())
+{
+    <h3>Requisições</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Livro</th>
+                <th>Leitor</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var req in Model.RequisicoesL)
+            {
+                <tr>
+                    <td>@req.LivroTitulo</td>
+                    <td>@req.LeitorNome</td>
+                    <td>@req.DataRequisicao.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong>@Model.RequisicoesL.Count()</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+}
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
